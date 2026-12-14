@@ -1,0 +1,23 @@
+name: Mandate native Rust tests
+on:
+  push:
+    paths:
+      - 'programs/mandate/**'
+      - '.github/workflows/mandate-tests.yml'
+  pull_request:
+    paths:
+      - 'programs/mandate/**'
+      - '.github/workflows/mandate-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust toolchain
+        run: rustup default stable && rustc --version
+      - name: Native policy and account guard tests
+        run: cargo test --manifest-path programs/mandate/Cargo.toml
