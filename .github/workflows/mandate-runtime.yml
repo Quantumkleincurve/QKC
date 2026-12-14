@@ -1,0 +1,45 @@
+name: Mandate runtime and SBF validation
+on:
+  push:
+    paths:
+      - 'programs/mandate/**'
+      - 'programs/mandate-runtime/**'
+      - '.github/workflows/mandate-runtime.yml'
+  pull_request:
+    paths:
+      - 'programs/mandate/**'
+      - 'programs/mandate-runtime/**'
+      - '.github/workflows/mandate-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Native Solana bank runtime
+        run: cargo test --manifest-path programs/mandate-runtime/Cargo.toml -- --nocapture
+  sbf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Agave compiler
+        run: |
+          curl -fL --retry 3 https://github.com/anza-xyz/agave/releases/download/v2.2.1/solana-release-x86_64-unknown-linux-gnu.tar.bz2 -o /tmp/agave.tar.bz2
+          tar -xjf /tmp/agave.tar.bz2 -C /tmp
+          echo /tmp/solana-release/bin >> "$GITHUB_PATH"
+      - name: Compile SBF
+        run: |
+          cargo build-sbf --manifest-path programs/mandate/Cargo.toml --sbf-out-dir "$RUNNER_TEMP/qkc-sbf"
+          test -s "$RUNNER_TEMP/qkc-sbf/qkc_mandate.so"
+          sha256sum "$RUNNER_TEMP/qkc-sbf/qkc_mandate.so"
+      - name: Run compiled SBF inside Solana bank runtime
+        run: SBF_OUT_DIR="$RUNNER_TEMP/qkc-sbf" QKC_TEST_SBF=1 cargo test --manifest-path programs/mandate-runtime/Cargo.toml -- --nocapture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qkc-mandate-sbf
+          path: ${{ runner.temp }}/qkc-sbf/qkc_mandate.so
+          if-no-files-found: error

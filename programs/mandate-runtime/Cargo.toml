@@ -1,0 +1,11 @@
+[package]
+name = "qkc-mandate-runtime"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+qkc-mandate = { path = "../mandate", features = ["no-entrypoint"] }
+solana-program-test = "=2.2.1"
+solana-sdk = "=2.2.1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

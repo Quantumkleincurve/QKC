@@ -1,18 +1,19 @@
 {
   "name": "quantum-klein-curve",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": true,
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "build": "npm run test:terminal && npm run test:intelligence && npm run test:strategy && npm run test:memory && npm run test:mandate && node scripts/memory-smoke.cjs && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
+    "build": "npm run test:terminal && npm run test:intelligence && npm run test:strategy && npm run test:memory && npm run test:mandate && npm run test:validation && node scripts/memory-smoke.cjs && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
     "test:terminal": "node --test tests/terminal.test.cjs",
     "test:intelligence": "node --test tests/intelligence.test.cjs",
     "test:strategy": "node --test tests/strategy.test.cjs",
     "test:memory": "node --test tests/memory.test.cjs",
     "memory:capture": "node scripts/memory-capture.cjs",
-    "test:mandate": "node --test tests/mandate.test.cjs"
+    "test:mandate": "node --test tests/mandate.test.cjs",
+    "test:validation": "node --test tests/validation.test.cjs"
   },
   "dependencies": {
     "@meteora-ag/dlmm": "1.9.14",

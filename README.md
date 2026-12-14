@@ -1,6 +1,6 @@
 # Quantum Klein Curve (QKC)
 
-Privacy-aware capital management on Solana. Build 041 research source (production release status is tracked separately).
+Privacy-aware capital management on Solana. Build 042 research source (production release status is tracked separately).
 
 Official site: https://quantumkleincurve.space
 
@@ -58,3 +58,7 @@ Database-backed append-only public research observations with daily idempotency,
 ## On-Chain Mandate Program
 
 [Independent Rust source](programs/mandate/) · [Security boundaries](docs/on-chain-mandate.md) · [Rehearsal tests](tests/mandate.test.cjs). A source prototype for nominal reservation accounting in program-owned state, with signer/PDA verification, immutable action/peak/lifetime constraints, expiry, replay protection and pause. No deployed program ID, custody, external trade enforcement or mainnet execution. Run `cargo test --manifest-path programs/mandate/Cargo.toml` and `npm run test:mandate`.
+
+## On-chain validation
+
+[Runtime integration tests](programs/mandate-runtime/) · [Validation and confidential execution gates](docs/on-chain-validation.md). Solana bank-runtime tests and a separate SBF CI workflow, read-only devnet network diagnostics and explicit release gates. No public program deployment or confidential settlement is claimed.
