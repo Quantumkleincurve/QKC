@@ -1,14 +1,15 @@
 {
   "name": "quantum-klein-curve",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "private": true,
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "build": "npm run test:terminal && npm run test:intelligence && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
+    "build": "npm run test:terminal && npm run test:intelligence && npm run test:strategy && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
     "test:terminal": "node --test tests/terminal.test.cjs",
-    "test:intelligence": "node --test tests/intelligence.test.cjs"
+    "test:intelligence": "node --test tests/intelligence.test.cjs",
+    "test:strategy": "node --test tests/strategy.test.cjs"
   },
   "dependencies": {
     "@meteora-ag/dlmm": "1.9.14",

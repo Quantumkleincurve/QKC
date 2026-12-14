@@ -1,6 +1,6 @@
 # Quantum Klein Curve (QKC)
 
-Privacy-aware capital management on Solana. Build 038 research source (production release status is tracked separately).
+Privacy-aware capital management on Solana. Build 039 research source (production release status is tracked separately).
 
 Official site: https://quantumkleincurve.space
 
@@ -42,3 +42,9 @@ The browser logic is split into readable first-party scripts in `public/js/`: `l
 [Architecture and scoring specification](docs/agent-intelligence.md) · [Allocation engine](lib/intelligence.cjs) · [Regression tests](tests/intelligence.test.cjs).
 
 QKC independently evaluates public market observations, ranks eligible pools, applies bounded capital-allocation constraints and computes hypothetical disclosure headroom. The module is research-only and has no signing or broadcasting capability. It does not claim a custom on-chain program or machine learning. Run `npm run test:intelligence`.
+
+## Quantitative Strategy & Risk Engine
+
+[Model specification](docs/quantitative-strategy.md) · [Independent strategy engine](lib/strategy.cjs) · [Regression tests](tests/strategy.test.cjs).
+
+Historical SOL/USD replay, full-range constant-product proxy, passive hold and periodic rebalancing benchmarks, daily volatility, drawdown and stress scenarios. No DLMM bin-level performance claim. Run `npm run test:strategy`. No execution.
