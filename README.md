@@ -17,3 +17,18 @@ Use Node.js 24 and npm. Run `npm install` and `npm run build` (the build runs of
 Mainnet swap broadcasting is disabled by default. Keep `QKC_ENABLE_MAINNET_SWAPS` false until browser and funded-wallet testing and security review are complete. Confidential deposits and withdrawals remain disabled. Public swaps are visible on-chain. Browser proof generation and confidential balance sync have not completed live-wallet validation. Synthetic test results are not an audit.
 
 This repository contains a source snapshot, not deployment secrets or a copy of user data. Third-party library notices remain intact.
+
+## Source guide
+
+- [API routes](api/README.md)
+- [Trading engine](execution-src/README.md)
+- [Shared server libraries](lib/README.md)
+- [Terminal assets](public/README.md)
+- [Confidential reserve lab](reserve-src/README.md)
+
+## Validation references
+
+- [Execution build checks](https://quantumkleincurve.space/execution-build-check.json)
+- [Reserve build checks](https://quantumkleincurve.space/reserve-build-check.json)
+
+These reports describe build-time checks, not live-wallet validation or an independent audit.
