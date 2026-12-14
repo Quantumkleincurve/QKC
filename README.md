@@ -1,0 +1,19 @@
+# Quantum Klein Curve (QKC)
+
+Privacy-aware capital management on Solana. Build 037 source snapshot.
+
+Official site: https://quantumkleincurve.space
+
+## Architecture
+- Public terminal, live market feeds and Meteora DLMM workbench.
+- Jupiter SOL/USDC swap preparation, unsigned simulation and transaction-status recovery.
+- Experimental read-only Helius Privacy Rings reserve lab with browser proving and local derivation.
+- Build-time synthetic cryptographic checks and server SDK bundling.
+
+## Development
+Use Node.js 24 and npm. Run `npm install` and `npm run build` (the build runs offline synthetic checks and produces `dist/`). To run API routes locally, use the Vercel development environment. Configure provider credentials separately in Vercel's sensitive environment variables; never commit actual values or wallet keys.
+
+## Release safety
+Mainnet swap broadcasting is disabled by default. Keep `QKC_ENABLE_MAINNET_SWAPS` false until browser and funded-wallet testing and security review are complete. Confidential deposits and withdrawals remain disabled. Public swaps are visible on-chain. Browser proof generation and confidential balance sync have not completed live-wallet validation. Synthetic test results are not an audit.
+
+This repository contains a source snapshot, not deployment secrets or a copy of user data. Third-party library notices remain intact.
