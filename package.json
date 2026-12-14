@@ -1,15 +1,17 @@
 {
   "name": "quantum-klein-curve",
-  "version": "0.5.9",
+  "version": "0.6.0",
   "private": true,
   "engines": {
     "node": "24.x"
   },
   "scripts": {
-    "build": "npm run test:terminal && npm run test:intelligence && npm run test:strategy && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
+    "build": "npm run test:terminal && npm run test:intelligence && npm run test:strategy && npm run test:memory && node scripts/memory-smoke.cjs && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
     "test:terminal": "node --test tests/terminal.test.cjs",
     "test:intelligence": "node --test tests/intelligence.test.cjs",
-    "test:strategy": "node --test tests/strategy.test.cjs"
+    "test:strategy": "node --test tests/strategy.test.cjs",
+    "test:memory": "node --test tests/memory.test.cjs",
+    "memory:capture": "node scripts/memory-capture.cjs"
   },
   "dependencies": {
     "@meteora-ag/dlmm": "1.9.14",
@@ -20,7 +22,8 @@
     "process": "0.11.10",
     "@heliuslabs/spr": "0.9.0-alpha",
     "@heliuslabs/spr-web-prover": "0.7.0-alpha",
-    "@solana/kit": "8.3.0"
+    "@solana/kit": "8.3.0",
+    "@neondatabase/serverless": "1.2.1"
   },
   "devDependencies": {
     "vite": "8.1.5",
