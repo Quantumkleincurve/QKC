@@ -1,0 +1,1 @@
+import {defineConfig} from 'vite';import {resolve} from 'node:path';export default defineConfig({root:resolve('execution-src'),base:'/execution/',publicDir:false,define:{global:'globalThis','process.env.NODE_ENV':'"production"'},build:{target:'esnext',outDir:resolve('dist/execution'),emptyOutDir:true}});

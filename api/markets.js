@@ -1,0 +1,1 @@
+const {route,pools,scalar}=require('../lib/data');module.exports=route('GET','public, s-maxage=30, stale-while-revalidate=30',req=>pools(scalar(req.query.q),scalar(req.query.sort)||'tvl:desc'));

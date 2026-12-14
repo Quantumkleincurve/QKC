@@ -1,0 +1,1 @@
+const {route,rpc,provider,fail}=require('../lib/data');module.exports=route('GET','public, s-maxage=15',async()=>{const slot=await rpc('getSlot',[{commitment:'confirmed'}]);if(!Number.isSafeInteger(slot)||slot<=0)fail(502,'Invalid Solana slot');return {network:'mainnet-beta',commitment:'confirmed',slot,provider:provider(),fetchedAt:new Date().toISOString()}});
