@@ -1,1 +1,3 @@
+// Normalise CommonJS/ESM export shapes for the generated server SDK bundle.
+// Only expose the SDK primitives used by the pool reader and transaction checks.
 import * as m from '@meteora-ag/dlmm';import * as w from '@solana/web3.js';export const DLMM=[m.default?.default,m.default,m.DLMM,m].find(x=>typeof x?.create==='function');export const Connection=w.Connection||w.default?.Connection;export const PublicKey=w.PublicKey||w.default?.PublicKey;export const VersionedTransaction=w.VersionedTransaction||w.default?.VersionedTransaction;export const TransactionMessage=w.TransactionMessage||w.default?.TransactionMessage;export const Keypair=w.Keypair||w.default?.Keypair;export const TransactionInstruction=w.TransactionInstruction||w.default?.TransactionInstruction;
