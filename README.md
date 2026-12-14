@@ -1,6 +1,6 @@
 # Quantum Klein Curve (QKC)
 
-Privacy-aware capital management on Solana. Build 037 source snapshot.
+Privacy-aware capital management on Solana. Build 038 research source (production release status is tracked separately).
 
 Official site: https://quantumkleincurve.space
 
@@ -36,3 +36,9 @@ These reports describe build-time checks, not live-wallet validation or an indep
 ## Terminal JavaScript
 
 The browser logic is split into readable first-party scripts in `public/js/`: `ledger.js` (simulation and policy), `agents.js` (local rule-based agents), `portfolio.js` (public portfolio reads), and `markets.js` (live infrastructure). They load in order as classic scripts to preserve shared state and existing behavior. Styling lives in `public/css/terminal.css`. Run `npm run test:terminal` for offline syntax and ledger regression tests. These do not exercise a real wallet or a live browser.
+
+## First-party Agent Intelligence Engine
+
+[Architecture and scoring specification](docs/agent-intelligence.md) · [Allocation engine](lib/intelligence.cjs) · [Regression tests](tests/intelligence.test.cjs).
+
+QKC independently evaluates public market observations, ranks eligible pools, applies bounded capital-allocation constraints and computes hypothetical disclosure headroom. The module is research-only and has no signing or broadcasting capability. It does not claim a custom on-chain program or machine learning. Run `npm run test:intelligence`.
