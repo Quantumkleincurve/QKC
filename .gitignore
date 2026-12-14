@@ -1,10 +1,18 @@
+# Build outputs and local tooling
 node_modules/
 dist/
 .vercel/
+lib/sdk-server.cjs
+*.log
+.DS_Store
+
+# Local credentials; only the empty example is tracked
 .env
 .env.*
 !.env.example
-*.log
+secrets/
+
+# Wallet and signing material
 *.pem
 *.key
 *.p12
@@ -13,6 +21,3 @@ id_rsa*
 id_ed25519*
 wallet*.json
 keypair*.json
-secrets/
-lib/sdk-server.cjs
-.DS_Store
