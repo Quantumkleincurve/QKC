@@ -6,7 +6,8 @@
     "node": "24.x"
   },
   "scripts": {
-    "build": "node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs"
+    "build": "npm run test:terminal && node build.cjs && node reserve-check.mjs && node sdk-bundle.cjs && node execution-check.cjs && vite build --config reserve.vite.mjs && vite build --config execution.vite.mjs",
+    "test:terminal": "node --test tests/terminal.test.cjs"
   },
   "dependencies": {
     "@meteora-ag/dlmm": "1.9.14",

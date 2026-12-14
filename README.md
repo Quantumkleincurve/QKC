@@ -32,3 +32,7 @@ This repository contains a source snapshot, not deployment secrets or a copy of 
 - [Reserve build checks](https://quantumkleincurve.space/reserve-build-check.json)
 
 These reports describe build-time checks, not live-wallet validation or an independent audit.
+
+## Terminal JavaScript
+
+The browser logic is split into readable first-party scripts in `public/js/`: `ledger.js` (simulation and policy), `agents.js` (local rule-based agents), `portfolio.js` (public portfolio reads), and `markets.js` (live infrastructure). They load in order as classic scripts to preserve shared state and existing behavior. Styling lives in `public/css/terminal.css`. Run `npm run test:terminal` for offline syntax and ledger regression tests. These do not exercise a real wallet or a live browser.
