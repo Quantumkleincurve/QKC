@@ -1,0 +1,15 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {plan}=require('../lib/mandate-preview.cjs');
+const op=(type,nonce,amount='1',slot='101',pool='allowed')=>({type,nonce:String(nonce),amount,slot,pool});
+const run=operations=>plan({action:'40',peak:'60',lifetime:'100',expiresSlot:'200',slot:'100',operations});
+test('reserve increases current and lifetime',()=>{const x=run([op('reserve',0,'40')]);assert.equal(x.current,'40');assert.equal(x.cumulative,'40')});
+test('action limit rejects without nonce advance',()=>{const x=run([op('reserve',0,'41')]);assert.equal(x.events[0].error,'ACTION_LIMIT');assert.equal(x.nonce,'0')});
+test('peak limit rejects',()=>assert.equal(run([op('reserve',0,'40'),op('reserve',1,'21')]).events[1].error,'PEAK_LIMIT'));
+test('lifetime does not refill on release',()=>{const x=run([op('reserve',0,'40'),op('release',1,'40'),op('reserve',2,'40'),op('release',3,'40'),op('reserve',4,'21')]);assert.equal(x.events[4].error,'LIFETIME_LIMIT');assert.equal(x.remainingLifetime,'20')});
+test('wrong pool and replay rejected',()=>{const x=run([op('reserve',0,'1','101','other'),op('reserve',0),op('reserve',0)]);assert.equal(x.events[0].error,'WRONG_POOL');assert.equal(x.events[2].error,'REPLAY')});
+test('pause prevents reserve but allows release',()=>{const x=run([op('reserve',0),op('pause',1),op('reserve',2),op('release',2)]);assert.equal(x.events[2].error,'PAUSED');assert.equal(x.current,'0');assert.equal(x.cumulative,'1')});
+test('expiry boundary rejects reserve',()=>assert.equal(run([op('reserve',0,'1','200')]).events[0].error,'EXPIRED'));
+test('excess release rejected',()=>assert.equal(run([op('release',0)]).events[0].error,'EXCESS_RETURN'));
+test('malformed limits and quantities rejected',()=>{assert.throws(()=>run([op('reserve',0,'1.5')]));assert.throws(()=>plan({action:'0',peak:'1',lifetime:'2',expiresSlot:'200',slot:'100',operations:[]}))});
+test('never claims chain deployment or execution',()=>{const x=run([]);assert.equal(x.deployed,false);assert.equal(x.executionEnabled,false)});

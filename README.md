@@ -1,6 +1,6 @@
 # Quantum Klein Curve (QKC)
 
-Privacy-aware capital management on Solana. Build 040 research source (production release status is tracked separately).
+Privacy-aware capital management on Solana. Build 041 research source (production release status is tracked separately).
 
 Official site: https://quantumkleincurve.space
 
@@ -54,3 +54,7 @@ Historical SOL/USD replay, full-range constant-product proxy, passive hold and p
 [Architecture and operating guide](docs/persistent-agent-intelligence.md) · [Schema](db/040-agent-memory.sql) · [Research archive](lib/memory.cjs) · [Regression tests](tests/memory.test.cjs).
 
 Database-backed append-only public research observations with daily idempotency, historical benchmark metrics and exact seven-day forward proxy comparisons. No private wallet data, realised P&L or autonomous trading. Run `npm run test:memory`. Capture requires operator authorisation; no scheduler is configured by default.
+
+## On-Chain Mandate Program
+
+[Independent Rust source](programs/mandate/) · [Security boundaries](docs/on-chain-mandate.md) · [Rehearsal tests](tests/mandate.test.cjs). A source prototype for nominal reservation accounting in program-owned state, with signer/PDA verification, immutable action/peak/lifetime constraints, expiry, replay protection and pause. No deployed program ID, custody, external trade enforcement or mainnet execution. Run `cargo test --manifest-path programs/mandate/Cargo.toml` and `npm run test:mandate`.

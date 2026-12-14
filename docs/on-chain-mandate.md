@@ -1,0 +1,8 @@
+# Build 041: Independent mandate program
+See [program ABI and scope](../programs/mandate/README.md). The Rust program enforces a nominal reservation policy in program-owned state; the JavaScript lab rehearses the same core rules without signing or broadcasting. One authority, one allowed pool, immutable limits, checked arithmetic, expiry at the specified slot, nonce replay protection, pause and release. No third-party protocol calls or custody. Actual capital enforcement requires an atomic integration with controlled asset movement and independently verified settlement. A policy reservation is not an execution permission for arbitrary transfers.
+
+## Release gates
+Native Rust tests, Solana SBF compilation, local validator integration tests (including CPI initialization and failure atomicity), devnet tests, independent security review, verified build and explicit upgrade-authority policy. No mainnet program ID or deployment is claimed. Test signing keys must be ephemeral and excluded from Git. Existing QKC financial execution flags remain disabled. The UI uses nominal integer units, not dollars or token balances.
+
+## Threat model
+Unsigned calls, foreign PDAs, wrong account owner, reinitialization, malformed byte layouts, wrong pools, replay, overflow, expiry, peak and lifetime breaches are rejected by design. A signer can release a reservation without an actual return of funds; that is a known limitation, not an attestation. An authority can always use other apps to bypass this standalone policy. Public PDA state is not confidential. No account close means rent is not recoverable in this prototype.

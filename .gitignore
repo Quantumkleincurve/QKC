@@ -21,3 +21,8 @@ id_rsa*
 id_ed25519*
 wallet*.json
 keypair*.json
+
+# Solana build outputs and generated program keypairs
+programs/**/target/
+target/
+*-keypair.json
